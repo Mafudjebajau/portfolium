@@ -1,387 +1,773 @@
 <!doctype html>
-<html lang="pt-br">
+<html lang="pt-pt" data-theme="dark" data-bs-theme="dark">
   <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="">
+    <meta name="description" content="Portfólio de Mafudje Bá Jau — Engenheiro Informático especializado em Redes, Sistemas Linux, Segurança Informática e Desenvolvimento de Software.">
     <meta name="author" content="Mafudje Bá Jau">
-    <title>Mafudje Bá Jau Portfolium</title>
+    <meta name="theme-color" content="#070b14">
+    <title>Mafudje Bá Jau — Engenheiro Informático | Redes, Linux &amp; Segurança</title>
 
-    <link rel="canonical" href="https://getbootstrap.com/docs/5.3/examples/product/">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@docsearch/css@3">
+    <script>
+      (() => {
+        const stored = localStorage.getItem('portfolium-theme');
+        const theme = stored === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.setAttribute('data-bs-theme', theme);
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
     <link href="assets/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="css/features.css">
-
-
-    <style>
-      .bd-placeholder-img {
-        font-size: 1.125rem;
-        text-anchor: middle;
-        -webkit-user-select: none;
-        -moz-user-select: none;
-        user-select: none;
-      }
-
-      @media (min-width: 768px) {
-        .bd-placeholder-img-lg {
-          font-size: 3.5rem;
-        }
-      }
-
-      .b-example-divider {
-        width: 100%;
-        height: 3rem;
-        background-color: rgba(0, 0, 0, .1);
-        border: solid rgba(0, 0, 0, .15);
-        border-width: 1px 0;
-        box-shadow: inset 0 .5em 1.5em rgba(0, 0, 0, .1), inset 0 .125em .5em rgba(0, 0, 0, .15);
-      }
-
-      .b-example-vr {
-        flex-shrink: 0;
-        width: 1.5rem;
-        height: 100vh;
-      }
-
-      .bi {
-        vertical-align: -.125em;
-        fill: currentColor;
-      }
-
-      .nav-scroller {
-        position: relative;
-        z-index: 2;
-        height: 2.75rem;
-        overflow-y: hidden;
-      }
-
-      .nav-scroller .nav {
-        display: flex;
-        flex-wrap: nowrap;
-        padding-bottom: 1rem;
-        margin-top: -1px;
-        overflow-x: auto;
-        text-align: center;
-        white-space: nowrap;
-        -webkit-overflow-scrolling: touch;
-      }
-
-      .btn-bd-primary {
-        --bd-violet-bg: #712cf9;
-        --bd-violet-rgb: 112.520718, 44.062154, 249.437846;
-
-        --bs-btn-font-weight: 600;
-        --bs-btn-color: var(--bs-white);
-        --bs-btn-bg: var(--bd-violet-bg);
-        --bs-btn-border-color: var(--bd-violet-bg);
-        --bs-btn-hover-color: var(--bs-white);
-        --bs-btn-hover-bg: #6528e0;
-        --bs-btn-hover-border-color: #6528e0;
-        --bs-btn-focus-shadow-rgb: var(--bd-violet-rgb);
-        --bs-btn-active-color: var(--bs-btn-hover-color);
-        --bs-btn-active-bg: #5a23c8;
-        --bs-btn-active-border-color: #5a23c8;
-      }
-
-      .bd-mode-toggle {
-        z-index: 1500;
-      }
-
-      .bd-mode-toggle .dropdown-menu .active .bi {
-        display: block !important;
-      }
-    </style>
-
-    
-    <!-- Custom styles for this template -->
-    <link href="product.css" rel="stylesheet">
+    <link href="css/portfolio.css" rel="stylesheet">
   </head>
-  <body class="theme-light bg-light light">
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg fixed-top portfolio-nav" aria-label="Navegação principal">
+      <div class="container py-1">
+        <a class="brand-mark" href="#home">
+          <span class="brand-badge">MBJ</span>
+          <span>Portfóli<span style="color: var(--accent);">UM</span></span>
+        </a>
 
+        <div class="d-flex align-items-center gap-2 order-lg-3">
+          <button
+            id="theme-toggle"
+            class="theme-toggle-btn"
+            type="button"
+            aria-label="Mudar para tema claro"
+            title="Alternar tema"
+          >
+            <svg id="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+            </svg>
+            <svg id="theme-icon-moon" class="d-none" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+            </svg>
+          </button>
 
-  <!--NAVBAR STARTS HERE-->
-    <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
-      <div class="container-fluid">
-        <span class=" text-white display-6 fw-normal pe-5 fw-bold">Portfóli<sup class="text-info fw-bold">UM</sup></span>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="white" width="20px"><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarCollapse">
-          <ul class="navbar-nav me-auto mb-2 mb-md-0">
+          <a href="#contacts" class="btn-accent d-none d-sm-inline-flex py-2 px-3" style="font-size: 0.88rem;">
+            Contactar
+          </a>
+
+          <button
+            class="navbar-toggler border-0 shadow-none"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarCollapse"
+            aria-controls="navbarCollapse"
+            aria-expanded="false"
+            aria-label="Abrir menu"
+            style="color: var(--text-primary);"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="collapse navbar-collapse order-lg-2 justify-content-center" id="navbarCollapse">
+          <ul class="navbar-nav gap-lg-1 mt-3 mt-lg-0">
             <li class="nav-item">
-              <a class="nav-link " aria-current="page" href="#"><b class="text-bg-primary rounded-1 px-1">H</b>ome</a>
+              <a class="nav-link active" href="#home">Perfil</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="#services">Serviços</a>
+              <a class="nav-link" href="#experience">Experiência</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="#likes">Gostos</a>
+              <a class="nav-link" href="#skills">Competências</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#areas">Atuação</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#education">Formação</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contacts">Contactos</a>
             </li>
           </ul>
-          <div class="d-flex">
-            <button class="btn btn-outline-dark"> <a class=" text-decoration-none btn btn-outline-info" href="#contacts">Contactos</a> </button>
-          </div>
         </div>
       </div>
     </nav>
-    
-  <!--NAVBAR ENDS HERE-->
 
-  <!--MAIN STARTS HERE-->
-<main class="position-relative overflow-hidden p-md-4 bg-light bg-gradient" >
+    <main>
+      <!-- HERO SECTION -->
+      <section id="home" class="hero-section bg-grid-pattern">
+        <div class="hero-glow hero-glow-1"></div>
+        <div class="hero-glow hero-glow-2"></div>
 
- <section class=" border row mt-3 p-5 p-md-5 overflow-hidden  shadow-sm " id="sect" style="min-height: 80vh;padding-top:100px !important;background:linear-gradient(45deg, #80b3f11e ,white,white);">
-  <div class="col-8 col-md-8 my-5 gutter-4 py-3 lead text-justify" id="name_div">
-    <h2 class="display-1 fw-bold text-dark "><b class=" text-white bg-primary rounded-3 px-1">M</b>afudje Bá Jau</h2>
-    <p class="pb-5 text-body-secondary ext-start w-100"> Sou estudante de Engenharia Informática com 4 anos de experiência prática em desenvolvimento de software, buscando novas oportunidades profissionais. Ao longo desse período, adquiri sólida proficiência em Python, PHP e JavaScript, além de fluência em HTML5 e CSS3 para desenvolvimento web. Tenho um forte foco em segurança cibernética, incluindo testes de penetração e análise de vulnerabilidades em redes, com vasta experiência em sistemas Linux. Estou sempre em busca de novos desafios e pronto para aplicar minhas habilidades em ambientes colaborativos e inovadores.</p>
-    <div class="py-0">
-       <a href="#" class="btn border-2 btn-outline-primary btn-lg  ">Contrate-me</a>
-    </div>
-   
-  </div>
-  <style> 
- 
-    @media (max-width:700px) {
-    
-      #sect
-      {
-        padding-top:5rem !important ;
-        padding-bottom: 1rem !important;
-        flex-direction: column-reverse !important;
-      }
-      #img_div 
-      {
-        display: flex;
-        justify-content: center !important;
-        align-items: center !important;
-        width: 100vw !important;
-      }
-      #name_div 
-      {
-        display: flex;
-        flex-direction: column;
-        width: 100vw;
-      }
-      #sect img
-      {
-        width: 70vw !important;
-         
-      } 
-  
-      .footer_div 
-      {
-        display: none !important;
-        justify-content: center !important;
-        align-items: center !important;
-      }
-      .footer_ul
-      {
-        display: flex ;
-        flex-direction: column;
-        justify-content: center !important;
-        align-items: center !important;
-        gap: 1rem;
-      }
-      .footer_ul li a 
-      {
-        width: 150px;
-        text-align: center; 
-        padding: 10px !important; 
-      }
-      
-      #translatedDiv 
-      {
-        transform: translateY(0) !important;
-      }
-    }
-   
-  </style>
-  <div class="col-4 col-md-4" id="img_div">
-     <img id="perfil_ph" class="w-100 bg-dark perfilPhoto" style="border-radius: 50%; border: 10px solid #ccc; z-index: 1;" src="img/mbj.png"  alt="perfil_photo">
-  </div>
-  
- </section>
- 
- <!--2nD SECTION STARTS HERE-->
+        <div class="container position-relative" style="z-index: 1;">
+          <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+              <div class="status-badge mb-3">
+                <span class="status-dot"></span>
+                <span>Disponível para Estágio / Oportunidade Júnior · Bissau</span>
+              </div>
 
-  <section class="row mt-2 ps-5 ps-md-5 pe-4 overflow-hidden  shadow-sm  "   style="min-height: 50vh;background-color: #edf2f8;" id="services">
+              <h1 class="hero-title mb-3">
+                Mafudje <span class="gradient-text">Bá Jau</span>
+              </h1>
 
+              <p class="hero-subtitle mb-3">
+                Engenheiro Informático <span style="color: var(--accent);">|</span> Redes, Sistemas Linux &amp; Segurança Informática
+              </p>
 
-    <div class="row  row-cols-1 row-cols-md-2 align-items-md-center g-2   py-5">
-      <div id="translatedDiv" class="col d-flex flex-column align-items-start gap-2 mb-5 mt-0 py-0 " style="transform: translateY(-20%);">
-        <h2 id="h2_border_bottom" class="fw-bold text-body-emphasis display-5"><b class=" text-white bg-primary rounded-3 p-1 bg-gradient">N</b>o que sou bom?</h2>
-        <p class="text-body-secondary lead ps-2  ">   Ao longo dos anos, com minha experiência nas diversas áreas da Informática, especialmente em TI, adquiri conhecimentos em várias especialidades que considero essenciais no mundo atual. Essas competências são responsáveis por transformar sonhos em realidade para muitas pessoas, inclusive para mim. Acompanhando de perto as inovações e tendências, não fiquei para trás nessa caminhada, sempre buscando estar à frente em soluções tecnológicas e contribuir para o melhor aprendizado.</p>
-        <a href="https://github.com/mafudjebajau" class="btn border-2 btn-outline-primary btn-lg  ">Saber mais</a>
-      </div>
-<!--FEATURE 1 STARTS-->
-      <div class="col g-5">
-        <div class="row row-cols-1  row-cols-sm-2 g-5 ">
-          <div class="col d-flex flex-column gap-1   p-2 pt-0 ">
-            <div class="feature-icon d-inline-flex align-items-center justify-content-center text-bg-success bg-gradient fs-2 mb-3">
-              <img src="img/icon1.png" alt="" height="30px" width="30px" style="filter: invert();">
+              <p class="hero-bio mb-4">
+                Engenheiro Informático com especialização em Redes, apaixonado por infraestrutura de TI,
+                administração de sistemas Linux e segurança informática. Experiência prática, adquirida de
+                forma autodidata e freelance, na configuração de servidores (DNS, DHCP, correio eletrónico),
+                redes sem fios ponto-a-ponto (MikroTik, Ubiquiti) e desenvolvimento de software (web e desktop).
+                Procuro uma oportunidade de estágio/graduado para aplicar e aprofundar estas competências num
+                ambiente corporativo.
+              </p>
+
+              <div class="d-flex flex-wrap gap-3 mb-4">
+                <a href="#contacts" class="btn-accent">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                  </svg>
+                  Entrar em Contacto
+                </a>
+
+                <a href="#experience" class="btn-ghost">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                  </svg>
+                  Ver Experiência
+                </a>
+
+                <a href="https://github.com/mafudjebajau" target="_blank" rel="noopener noreferrer" class="btn-ghost">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"></path>
+                  </svg>
+                  GitHub
+                </a>
+              </div>
+
+              <div class="d-flex flex-wrap gap-4 small" style="color: var(--text-muted);">
+                <span class="d-inline-flex align-items-center gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="color: var(--accent);">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                  </svg>
+                  Santa Clara, Bissau, Guiné-Bissau
+                </span>
+                <span class="d-inline-flex align-items-center gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="color: var(--accent);">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                  </svg>
+                  +245 966 520 584 / +245 955 145 719
+                </span>
+              </div>
             </div>
-            <h4 class="fw-semibold mb-0 text-body-emphasis"><b class="bg-dark bg-gradient text-white rounded-3 px-1">Pro</b>gramador</h4>
-            <p class="text-body-secondary lead">Programador em linguagens fulcrais para diferentes propósitos.</p>
-          </div>
-<!--FEATURE 2 STARTS-->
-        <div class="col d-flex flex-column gap-1  p-2 pt-0">
-          <div class="feature-icon d-inline-flex align-items-center justify-content-center text-bg-danger bg-gradient fs-2 mb-3">
-             <img src="img/icon2.png" alt="" height="30px" width="30px" >
+
+            <div class="col-lg-5">
+              <div class="profile-panel text-center">
+                <div class="avatar-frame">
+                  <img src="img/mbj.png" alt="Retrato de Mafudje Bá Jau">
+                </div>
+
+                <div class="terminal-box">
+                  <div class="terminal-header font-mono">
+                    <div class="terminal-dots">
+                      <span></span><span></span><span></span>
+                    </div>
+                    <span>mafudje@debian:~# sysinfo</span>
+                  </div>
+                  <div class="terminal-body font-mono">
+                    <div><span class="terminal-key">perfil:</span> <span class="terminal-val">Eng. Informático (Redes)</span></div>
+                    <div><span class="terminal-key">infra:</span> <span class="terminal-val">Debian · BIND9 · Postfix · MikroTik</span></div>
+                    <div><span class="terminal-key">sec:</span> <span class="terminal-val">Kali Linux · Hardening · Pentest</span></div>
+                    <div><span class="terminal-key">dev:</span> <span class="terminal-val">React · Node.js · PHP · Python · Bash</span></div>
+                    <div><span class="terminal-key">virt/db:</span> <span class="terminal-val">Docker · Proxmox · Oracle · MySQL</span></div>
+                    <div><span class="terminal-key">status:</span> <span class="terminal-ok">[READY] Estágio &amp; Posição Júnior</span></div>
+                  </div>
+                </div>
+              </div>
             </div>
-            <h4 class="fw-semibold mb-0 text-body-emphasis"><b class="bg-dark bg-gradient text-white rounded-3 px-1">Pen</b>tester</h4>
-            <p class="text-body-secondary lead">Análise de vulnerablidades e ataques </p>
           </div>
 
-<!--FEATURE 3 STARTS-->
-          <div class="col d-flex flex-column gap-1 p-2 pt-0 ">
-            <div class="feature-icon d-inline-flex align-items-center justify-content-center text-bg-primary bg-gradient fs-2 mb-3">
-            <img src="img/icon3.png" alt="" height="30px" width="30px" style="filter: invert();">
+          <!-- QUICK METRICS -->
+          <div class="row g-3 mt-4 pt-2">
+            <div class="col-6 col-lg-3">
+              <div class="metric-card">
+                <div class="metric-value font-mono">2021–2026</div>
+                <div class="metric-label">Engenharia Informática (GHS)</div>
+              </div>
             </div>
-            <h4 class="fw-semibold mb-0 text-body-emphasis"><b class="bg-dark text-white bg-gradient rounded-3 px-1">Web</b> Developer</h4>
-            <p class="text-body-secondary lead">Criador de conteúdos para websites e webaplications</p>
-          </div>
-<!--FEATURE 4 STARTS-->
-          <div class="col d-flex flex-column gap-1  p-2 pt-0 ">
-            <div class="feature-icon d-inline-flex align-items-center justify-content-center text-bg-warning bg-gradient fs-2 rounded-3 mb-3 overflow-hidden">
-              
-            <img src="img/icon4.png" alt="" height="30px" width="30px" >
+            <div class="col-6 col-lg-3">
+              <div class="metric-card">
+                <div class="metric-value font-mono">5+ Anos</div>
+                <div class="metric-label">Linux, Redes &amp; Desenvolvimento</div>
+              </div>
             </div>
-            <h4 class="fw-semibold mb-0 text-body-emphasis"><b class="bg-dark text-white rounded-3 px-1 bg-gradient">linux</b> Guy</h4>
-            <p class="text-body-secondary lead">Experiência em linux em diferentes ramos da sua aplicação </p>
-          </div>
-        
-        </div>
-      </div>
-    </div>
-
-
- 
- </section>
- <!--3RD SECTION STARTS HERE-->
-
-
-  <section class=" h-100 w-100 row mt-2 mb-0 pb-0 pe-4 ps-5 ps-md-5 overflow-hidden  shadow-sm  "   style="min-height: 80vh;background-color: #edf2f8;" id="likes">
-
-  <div class="container p-0 m-0 py-5" id="custom-cards">
-    <h2 id="h2_border_bottom" class="pb-4  display-5 text-body-emphasis fw-bold"><b class=" text-white bg-primary bg-gradient rounded-3 px-1">Á</b>reas de atuação</h2>
-   
-    <p class="lead ps-2 text-body-secondary" style="width: 100%;">
-      Com as experiências já adquiridas ao longo do tempo, sinto-me mais a vontade de trabalhar nos seguintes ramos:
-    </p>
-    <div class="row row-cols-1 row-cols-lg-3 align-items-stretch g-4 py-5">
-      <div class="col">
-        <div class="card card-cover h-100 overflow-hidden text-bg-dark rounded-4 shadow-lg" style="background-image: url('https://assets.bitdegree.org/online-learning-platforms/storage/media/2018/11/What-Is-A-Full-Stack-Developer-and-Everything-You-Need-to-Know-to-Start.jpg');">
-          <div class="d-flex flex-column h-100 p-5 pb-3 text-white text-shadow-1">
-            <h3 class="pt-5 mt-5 mb-4 display-6 lh-1 fw-bold text-center">Desenvolvedor Full Stack:</h3>
-            <ul class="d-flex list-unstyled mt-auto">
-              <li class="me-auto">
-                <img src="img/49legacy.png" alt="49legacy" width="32" height="32" class="rounded-circle border border-dark">
-              </li>
-           
-            </ul>
+            <div class="col-6 col-lg-3">
+              <div class="metric-card">
+                <div class="metric-value font-mono">4 Idiomas</div>
+                <div class="metric-label">Português, Crioulo, Fula &amp; Inglês</div>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="metric-card">
+                <div class="metric-value font-mono">End-to-End</div>
+                <div class="metric-label">Da Rede Física ao Deploy CI/CD</div>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div class="col">
-        <div class="card card-cover h-100 overflow-hidden text-bg-dark rounded-4 shadow-lg" style="background-image: url('https://blog.ebaconline.com.br/blog/wp-content/uploads/2022/12/ieeuyapphtr7xanrgntcq-e1671124488409.png');">
-          <div class="d-flex flex-column h-100 p-5 pb-3 text-white text-shadow-1">
-            <h4 class="pt-5 mt-5 mb-4 display-6 lh-1 fw-bold text-center">Desenvolvedor web</h4>
-            <ul class="d-flex list-unstyled mt-auto">
-              <li class="me-auto">
-                <img src="img/49legacy.png" alt="49legacy" width="32" height="32" class="rounded-circle border border-dark">
-              </li>
-           
-            </ul>
+      <!-- EXPERIENCE SECTION -->
+      <section id="experience" class="py-5 section-alt">
+        <div class="container py-4">
+          <div class="mb-5 reveal">
+            <span class="section-eyebrow">// 01. Trajetória Profissional</span>
+            <h2 class="section-title">Experiência Prática</h2>
+            <p class="section-lead mb-0">
+              Experiência consolidada em administração de sistemas Linux, infraestrutura de redes sem fios,
+              segurança informática e desenvolvimento de aplicações web e desktop.
+            </p>
+          </div>
+
+          <div class="timeline">
+            <!-- ROLE 1 -->
+            <div class="timeline-item reveal">
+              <span class="timeline-node"></span>
+              <div class="surface-card">
+                <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+                  <div>
+                    <h3 class="h4 fw-bold mb-1">Administrador de Sistemas Linux &amp; Segurança Informática</h3>
+                    <div class="fw-medium" style="color: var(--accent);">Freelancer</div>
+                  </div>
+                  <span class="role-period">2021 – Presente</span>
+                </div>
+
+                <ul class="cv-list">
+                  <li>Instalação, configuração e manutenção de servidores Debian/Linux para ambientes de rede e laboratório.</li>
+                  <li>Configuração de serviços de infraestrutura: DNS (BIND9), DHCP, servidores de correio (Postfix, Dovecot) e gestão de utilizadores/permissões.</li>
+                  <li>Configuração de equipamentos MikroTik e Ubiquiti para redes sem fios ponto-a-ponto e ponto-multiponto.</li>
+                  <li>Aplicação de práticas de segurança informática e testes com ferramentas Kali Linux.</li>
+                  <li>Base de dados com ORACLE, MySQL e SupaBase.</li>
+                  <li>Virtualização com VMware, Docker e Proxmox.</li>
+                </ul>
+
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="tech-pill">Debian Linux</span>
+                  <span class="tech-pill">BIND9 / DNS</span>
+                  <span class="tech-pill">DHCP</span>
+                  <span class="tech-pill">Postfix &amp; Dovecot</span>
+                  <span class="tech-pill">MikroTik &amp; Ubiquiti</span>
+                  <span class="tech-pill">Kali Linux</span>
+                  <span class="tech-pill">Oracle / MySQL / SupaBase</span>
+                  <span class="tech-pill">Docker / VMware / Proxmox</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- ROLE 2 -->
+            <div class="timeline-item reveal">
+              <span class="timeline-node emerald"></span>
+              <div class="surface-card">
+                <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+                  <div>
+                    <h3 class="h4 fw-bold mb-1">Programador Web e Desktop</h3>
+                    <div class="fw-medium" style="color: var(--accent-emerald);">Freelancer</div>
+                  </div>
+                  <span class="role-period">2020 – Presente</span>
+                </div>
+
+                <ul class="cv-list">
+                  <li>Desenvolvimento de aplicações web com React e Node.js, e aplicações desktop/scripts em Python e Bash.</li>
+                  <li>Desenvolvimento de soluções em PHP para clientes particulares, com deploy e integração contínua via Git/GitHub, Vercel e Jenkins.</li>
+                </ul>
+
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="tech-pill">React</span>
+                  <span class="tech-pill">Node.js</span>
+                  <span class="tech-pill">PHP</span>
+                  <span class="tech-pill">Python</span>
+                  <span class="tech-pill">Bash</span>
+                  <span class="tech-pill">Git &amp; GitHub</span>
+                  <span class="tech-pill">Vercel</span>
+                  <span class="tech-pill">Jenkins</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- ROLE 3 -->
+            <div class="timeline-item reveal">
+              <span class="timeline-node amber"></span>
+              <div class="surface-card">
+                <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+                  <div>
+                    <h3 class="h4 fw-bold mb-1">Eletricista</h3>
+                    <div class="fw-medium" style="color: var(--accent-amber);">Autodidata / Trabalhos pontuais</div>
+                  </div>
+                  <span class="role-period">2018 – Presente</span>
+                </div>
+
+                <ul class="cv-list mb-0">
+                  <li>Instalações e reparações elétricas residenciais básicas, reforçando a base prática em hardware e infraestrutura física.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TECHNICAL SKILLS SECTION -->
+      <section id="skills" class="py-5 bg-grid-pattern">
+        <div class="container py-4">
+          <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-4 mb-5 reveal">
+            <div>
+              <span class="section-eyebrow">// 02. Stack &amp; Ferramentas</span>
+              <h2 class="section-title">Competências Técnicas</h2>
+              <p class="section-lead mb-0">
+                Tecnologias, protocolos e ferramentas aplicadas em projetos de redes, servidores, cibersegurança e software.
+              </p>
+            </div>
+
+            <div class="filter-tabs" role="tablist" aria-label="Filtrar competências">
+              <button class="filter-btn active" type="button" data-skill-filter="all">Todas</button>
+              <button class="filter-btn" type="button" data-skill-filter="redes">Redes &amp; Infra</button>
+              <button class="filter-btn" type="button" data-skill-filter="sistemas">Sistemas &amp; Servidores</button>
+              <button class="filter-btn" type="button" data-skill-filter="seguranca">Segurança</button>
+              <button class="filter-btn" type="button" data-skill-filter="programacao">Programação &amp; BD</button>
+              <button class="filter-btn" type="button" data-skill-filter="ferramentas">Ferramentas &amp; Virt.</button>
+            </div>
+          </div>
+
+          <div class="row g-4">
+            <!-- Redes e Infraestrutura -->
+            <div class="col-md-6 col-lg-4 skill-item reveal" data-skill-category="redes">
+              <div class="surface-card h-100">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                  <div class="icon-box">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"></path>
+                    </svg>
+                  </div>
+                  <h3 class="h5 fw-bold mb-0">Redes e Infraestrutura</h3>
+                </div>
+                <p class="small mb-3" style="color: var(--text-muted);">
+                  Planeamento, simulação e configuração de redes locais, encaminhamento e ligações sem fios PtP/PtMP.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="tech-pill">MikroTik RouterOS</span>
+                  <span class="tech-pill">Ubiquiti Wireless</span>
+                  <span class="tech-pill">GNS3</span>
+                  <span class="tech-pill">EVE-NG</span>
+                  <span class="tech-pill">Cisco Packet Tracer</span>
+                  <span class="tech-pill">DNS</span>
+                  <span class="tech-pill">DHCP</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sistemas e Servidores -->
+            <div class="col-md-6 col-lg-4 skill-item reveal" data-skill-category="sistemas">
+              <div class="surface-card h-100">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                  <div class="icon-box emerald">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path>
+                    </svg>
+                  </div>
+                  <h3 class="h5 fw-bold mb-0">Sistemas e Servidores</h3>
+                </div>
+                <p class="small mb-3" style="color: var(--text-muted);">
+                  Administração de ambientes Linux, serviços essenciais de rede, correio eletrónico e controlo de acessos.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="tech-pill">Linux (Debian)</span>
+                  <span class="tech-pill">BIND9</span>
+                  <span class="tech-pill">Postfix</span>
+                  <span class="tech-pill">Dovecot</span>
+                  <span class="tech-pill">Utilizadores &amp; Permissões</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Segurança Informática -->
+            <div class="col-md-6 col-lg-4 skill-item reveal" data-skill-category="seguranca">
+              <div class="surface-card h-100">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                  <div class="icon-box amber">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                    </svg>
+                  </div>
+                  <h3 class="h5 fw-bold mb-0">Segurança Informática</h3>
+                </div>
+                <p class="small mb-3" style="color: var(--text-muted);">
+                  Avaliação de vulnerabilidades, testes de penetração em ambiente controlado e proteção de servidores.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="tech-pill">Kali Linux</span>
+                  <span class="tech-pill">Ferramentas de Pentesting</span>
+                  <span class="tech-pill">Hardening de Servidores</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Programação -->
+            <div class="col-md-6 col-lg-4 skill-item reveal" data-skill-category="programacao">
+              <div class="surface-card h-100">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                  <div class="icon-box indigo">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                    </svg>
+                  </div>
+                  <h3 class="h5 fw-bold mb-0">Programação &amp; Scripting</h3>
+                </div>
+                <p class="small mb-3" style="color: var(--text-muted);">
+                  Construção de aplicações web, ferramentas desktop e automação de tarefas administrativas em Linux.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="tech-pill">JavaScript (React)</span>
+                  <span class="tech-pill">Node.js</span>
+                  <span class="tech-pill">PHP</span>
+                  <span class="tech-pill">Python</span>
+                  <span class="tech-pill">Bash</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bases de Dados -->
+            <div class="col-md-6 col-lg-4 skill-item reveal" data-skill-category="programacao">
+              <div class="surface-card h-100">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                  <div class="icon-box">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                      <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                      <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                    </svg>
+                  </div>
+                  <h3 class="h5 fw-bold mb-0">Bases de Dados</h3>
+                </div>
+                <p class="small mb-3" style="color: var(--text-muted);">
+                  Modelagem, gestão e integração de bases de dados relacionais e plataformas modernas em nuvem.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="tech-pill">Oracle</span>
+                  <span class="tech-pill">MySQL</span>
+                  <span class="tech-pill">SupaBase</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ferramentas & Virtualização -->
+            <div class="col-md-6 col-lg-4 skill-item reveal" data-skill-category="ferramentas">
+              <div class="surface-card h-100">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                  <div class="icon-box emerald">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                    </svg>
+                  </div>
+                  <h3 class="h5 fw-bold mb-0">Ferramentas &amp; Virtualização</h3>
+                </div>
+                <p class="small mb-3" style="color: var(--text-muted);">
+                  Controlo de versões, pipelines de integração contínua, deploy e ambientes virtualizados/contentores.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="tech-pill">Git</span>
+                  <span class="tech-pill">GitHub</span>
+                  <span class="tech-pill">Jenkins</span>
+                  <span class="tech-pill">Vercel</span>
+                  <span class="tech-pill">Docker</span>
+                  <span class="tech-pill">VMware</span>
+                  <span class="tech-pill">Proxmox</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AREAS OF FOCUS -->
+      <section id="areas" class="py-5 section-alt">
+        <div class="container py-4">
+          <div class="mb-5 reveal">
+            <span class="section-eyebrow">// 03. Áreas de Atuação</span>
+            <h2 class="section-title">Onde Posso Contribuir</h2>
+            <p class="section-lead mb-0">
+              Combinação de competências em infraestrutura, segurança e desenvolvimento para atuar em equipas de TI modernas.
+            </p>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-md-6 col-lg-3 reveal">
+              <div class="surface-card h-100 d-flex flex-column">
+                <div class="icon-box mb-3">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path>
+                  </svg>
+                </div>
+                <h3 class="h5 fw-bold mb-2">Infraestrutura &amp; Redes</h3>
+                <p class="small mb-0" style="color: var(--text-muted);">
+                  Implementação de redes sem fios MikroTik/Ubiquiti, topologias em GNS3/EVE-NG e serviços DNS/DHCP.
+                </p>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3 reveal">
+              <div class="surface-card h-100 d-flex flex-column">
+                <div class="icon-box emerald mb-3">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                  </svg>
+                </div>
+                <h3 class="h5 fw-bold mb-2">Administração Linux</h3>
+                <p class="small mb-0" style="color: var(--text-muted);">
+                  Gestão de servidores Debian, correio Postfix/Dovecot, virtualização Proxmox/Docker e automação Bash.
+                </p>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3 reveal">
+              <div class="surface-card h-100 d-flex flex-column">
+                <div class="icon-box amber mb-3">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                  </svg>
+                </div>
+                <h3 class="h5 fw-bold mb-2">Segurança &amp; Hardening</h3>
+                <p class="small mb-0" style="color: var(--text-muted);">
+                  Testes de segurança com Kali Linux, proteção de serviços críticos e gestão rigorosa de permissões.
+                </p>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3 reveal">
+              <div class="surface-card h-100 d-flex flex-column">
+                <div class="icon-box indigo mb-3">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"></path>
+                  </svg>
+                </div>
+                <h3 class="h5 fw-bold mb-2">Desenvolvimento &amp; CI/CD</h3>
+                <p class="small mb-0" style="color: var(--text-muted);">
+                  Aplicações React, Node.js, PHP e Python com versionamento Git/GitHub e entrega via Jenkins e Vercel.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EDUCATION & LANGUAGES -->
+      <section id="education" class="py-5 bg-grid-pattern">
+        <div class="container py-4">
+          <div class="mb-5 reveal">
+            <span class="section-eyebrow">// 04. Base Académica &amp; Comunicação</span>
+            <h2 class="section-title">Formação Académica &amp; Idiomas</h2>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-lg-6 reveal">
+              <div class="surface-card h-100">
+                <div class="d-flex align-items-center gap-3 mb-4">
+                  <div class="icon-box">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path d="M12 14l9-5-9-5-9 5 9 5z"></path>
+                      <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path>
+                    </svg>
+                  </div>
+                  <h3 class="h4 fw-bold mb-0">Formação Académica</h3>
+                </div>
+
+                <div class="d-flex flex-column gap-4">
+                  <div class="p-3 rounded-3" style="border: 1px solid var(--border-subtle); background: var(--bg-secondary);">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
+                      <h4 class="h6 fw-bold mb-0">Engenharia Informática</h4>
+                      <span class="role-period">2021 – 2026</span>
+                    </div>
+                    <p class="small mb-1" style="color: var(--accent);">Green Hard &amp; Soft (GHS)</p>
+                    <p class="small mb-0" style="color: var(--text-muted);">
+                      Especialização em Redes, Administração de Sistemas e Segurança Informática.
+                    </p>
+                  </div>
+
+                  <div class="p-3 rounded-3" style="border: 1px solid var(--border-subtle); background: var(--bg-secondary);">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
+                      <h4 class="h6 fw-bold mb-0">12.º Ano (Ensino Secundário)</h4>
+                      <span class="role-period">2020</span>
+                    </div>
+                    <p class="small mb-0" style="color: var(--text-muted);">Centro de Formação Doze Pedras</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6 reveal">
+              <div class="surface-card h-100">
+                <div class="d-flex align-items-center gap-3 mb-4">
+                  <div class="icon-box emerald">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path>
+                    </svg>
+                  </div>
+                  <h3 class="h4 fw-bold mb-0">Idiomas</h3>
+                </div>
+
+                <div class="d-flex flex-column gap-3">
+                  <div>
+                    <div class="d-flex justify-content-between small mb-1">
+                      <span class="fw-semibold">Português</span>
+                      <span style="color: var(--accent-emerald);">Fluente (falado e escrito)</span>
+                    </div>
+                    <div class="lang-bar-track">
+                      <div class="lang-bar-fill" style="width: 100%;"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="d-flex justify-content-between small mb-1">
+                      <span class="fw-semibold">Crioulo da Guiné-Bissau</span>
+                      <span style="color: var(--accent-emerald);">Fluente</span>
+                    </div>
+                    <div class="lang-bar-track">
+                      <div class="lang-bar-fill" style="width: 100%;"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="d-flex justify-content-between small mb-1">
+                      <span class="fw-semibold">Fula</span>
+                      <span style="color: var(--accent-emerald);">Fluente</span>
+                    </div>
+                    <div class="lang-bar-track">
+                      <div class="lang-bar-fill" style="width: 100%;"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="d-flex justify-content-between small mb-1">
+                      <span class="fw-semibold">Inglês</span>
+                      <span style="color: var(--accent);">Nível razoável</span>
+                    </div>
+                    <div class="lang-bar-track">
+                      <div class="lang-bar-fill" style="width: 65%;"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACTS SECTION -->
+      <section id="contacts" class="py-5 section-alt">
+        <div class="container py-4">
+          <div class="row g-4 align-items-center">
+            <div class="col-lg-5 reveal">
+              <span class="section-eyebrow">// 05. Vamos Conversar</span>
+              <h2 class="section-title">Contactos Diretos</h2>
+              <p class="section-lead mb-4">
+                Estou disponível para oportunidades de estágio, posições de engenheiro júnior em redes/sistemas
+                ou projetos freelance em infraestrutura e desenvolvimento web.
+              </p>
+              <a href="mailto:MafudjeJau@protonmail.com?subject=Oportunidade%20Profissional%20-%20Mafudje%20B%C3%A1%20Jau" class="btn-accent">
+                Enviar Email Agora
+              </a>
+            </div>
+
+            <div class="col-lg-7 reveal">
+              <div class="row g-3">
+                <div class="col-12">
+                  <div class="contact-card">
+                    <div>
+                      <div class="small font-mono" style="color: var(--accent);">Email</div>
+                      <a href="mailto:MafudjeJau@protonmail.com" class="fw-semibold text-decoration-none" style="color: var(--text-primary);">
+                        MafudjeJau@protonmail.com
+                      </a>
+                    </div>
+                    <button type="button" class="copy-btn" data-copy-text="MafudjeJau@protonmail.com">Copiar</button>
+                  </div>
+                </div>
+
+                <div class="col-sm-6">
+                  <div class="contact-card">
+                    <div>
+                      <div class="small font-mono" style="color: var(--accent);">Telefone 1</div>
+                      <a href="tel:+245966520584" class="fw-semibold text-decoration-none" style="color: var(--text-primary);">
+                        +245 966 520 584
+                      </a>
+                    </div>
+                    <button type="button" class="copy-btn" data-copy-text="+245 966 520 584">Copiar</button>
+                  </div>
+                </div>
+
+                <div class="col-sm-6">
+                  <div class="contact-card">
+                    <div>
+                      <div class="small font-mono" style="color: var(--accent);">Telefone 2</div>
+                      <a href="tel:+245955145719" class="fw-semibold text-decoration-none" style="color: var(--text-primary);">
+                        +245 955 145 719
+                      </a>
+                    </div>
+                    <button type="button" class="copy-btn" data-copy-text="+245 955 145 719">Copiar</button>
+                  </div>
+                </div>
+
+                <div class="col-sm-6">
+                  <div class="contact-card">
+                    <div>
+                      <div class="small font-mono" style="color: var(--accent);">Localização</div>
+                      <div class="fw-semibold">Santa Clara, Bissau, Guiné-Bissau</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-sm-6">
+                  <div class="contact-card">
+                    <div>
+                      <div class="small font-mono" style="color: var(--accent);">Portfólio Online</div>
+                      <a href="https://portfolium-three.vercel.app" target="_blank" rel="noopener noreferrer" class="fw-semibold text-decoration-none" style="color: var(--text-primary);">
+                        portfolium-three.vercel.app
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="portfolio-footer py-4">
+      <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+          <div class="d-flex align-items-center gap-3">
+            <img src="img/49legacy.png" alt="49_legacy" width="44" height="44" style="object-fit: contain;">
+            <div class="small" style="color: var(--text-muted);">
+              <strong style="color: var(--text-primary);">Mafudje Bá Jau</strong> · Uma produção
+              <span style="color: var(--accent);">49_legacy</span> · &copy; 2026
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap justify-content-center gap-2">
+            <a class="social-link" href="https://github.com/mafudjebajau" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="social-link" href="https://facebook.com/mafudjebajau" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a class="social-link" href="https://instagram.com/mafudjebajau" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a class="social-link" href="mailto:MafudjeJau@protonmail.com">ProtonMail</a>
           </div>
         </div>
       </div>
+    </footer>
 
-      <div class="col">
-        <div class="card card-cover h-100 overflow-hidden text-bg-dark rounded-4 shadow-lg" style="background-image: url('https://e-tinet.com/wp-content/uploads/2016/02/carretira-linux-como-devo-iniciar-2.jpg');">
-          <div class="d-flex flex-column h-100 p-5 pb-3 text-shadow-1">
-            <h3 class="pt-5 mt-5 mb-4 display-6 lh-1 fw-bold text-center">Adminstrador de sistemas Linux</h3>
-            <ul class="d-flex list-unstyled mt-auto">
-              <li class="me-auto">
-                <img src="img/49legacy.png" alt="49legacy" width="32" height="32" class="rounded-circle border border-dark">
-              </li>
-           
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="col">
-        <div class="card card-cover h-100 overflow-hidden text-bg-dark rounded-4 shadow-lg" style="background-image: url('https://andromedatech.com.br/wp-content/uploads/2024/04/Analista-de-Seguranca-Cibernetica-800x445.jpg');">
-          <div class="d-flex flex-column h-100 p-5 pb-3 text-shadow-1">
-            <h3 class="pt-5 mt-5 mb-4 display-6 lh-1 fw-bold text-center">Analista de segurança cibernética</h3>
-            <ul class="d-flex list-unstyled mt-auto">
-              <li class="me-auto">
-                <img src="img/49legacy.png" alt="49legacy" width="32" height="32" class="rounded-circle border border-dark">
-              </li>
-           
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="col">
-        <div class="card card-cover h-100 overflow-hidden text-bg-dark rounded-4 shadow-lg" style="background-image: url('https://xtech.com.br/wp-content/uploads/2021/07/pentest-teste-penetracao-owasp.jpg');">
-          <div class="d-flex flex-column h-100 p-5 pb-3 text-shadow-1">
-            <h3 class="pt-5 mt-5 mb-4 display-6 lh-1 fw-bold text-center shadow-lg">Especialista em Testes de Penetração</h3>
-            <ul class="d-flex list-unstyled mt-auto">
-              <li class="me-auto">
-                <img src="img/49legacy.png" alt="49legacy" width="32" height="32" class="rounded-circle border border-dark">
-              </li>
-           
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="col">
-        <div class="card card-cover h-100 overflow-hidden text-bg-dark rounded-4 shadow-lg" style="background-image: url('https://bsscom.com.br/wp-content/uploads/2016/10/bsscom.jpg');">
-          <div class="d-flex flex-column h-100 p-5 pb-3 text-shadow-1">
-            <h3 class="pt-5 mt-5 mb-4 display-6 lh-1 fw-bold text-center">Consultor de TI</h3>
-            <ul class="d-flex list-unstyled mt-auto">
-              <li class="me-auto">
-                <img src="img/49legacy.png" alt="49legacy" width="32" height="32" class="rounded-circle border border-dark">
-              </li>
-           
-            </ul>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
- </section>
-</main>
-
-  <!--FOOTER STARTS HERE-->
-
-<footer class="container-fluid py-2 pt-5 mt-0 bg-dark text-white text-center" id="contacts">
-  <div class="row">
-  
-    <div>
-    
-      <ul class="list-unstyled text-small d-flex gx-5 justify-content-center footer_ul">
-        <li><a class="btn btn-outline-primary  text-decoration-none px-4 mx-3 border py-2 rounded-3   " href="https://facebook.com/mafudjebajau">Facebook</a></li>
-        <li><a class=" btn btn-outline-light text-decoration-none px-4 mx-3 border py-2 rounded-3 bg-gradient  "     href="https://instagram.com/mafudjebajau">Instagram</a></li>
-        <li ><a class="  text-decoration-none px-4 mx-3 border py-2 rounded-3 btn btn-outline-success bg-gradient " href="https://github.com/mafudjebajau">Github</a></li>
-        <li><a class=" text-decoration-none px-4 mx-3 border py-2 rounded-3 bg-gradient btn btn-outline-danger" href="mailto:mafudjibajau@gmail.com">Email</a></li>
-      </ul>
-      
-    </div>
-    
-    <div class="container-fluid text-center">
-      <img src="img/49legacy.png" alt="49_legacy" style=" align-items: center; width: 150px; height: 150px;">
-      <br>
-      <span class="text-white heading-1 text-center pt-5">A <bold class=" text-info">49_legacy</bold> production <br><bold style="font-family: monospace;" class="text-white">All rights reserved</bold><span>
-    </div>
-  </div>
-</footer>
-    </body>
-<script src="assets/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/portfolio.js"></script>
+  </body>
 </html>
